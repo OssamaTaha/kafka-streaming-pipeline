@@ -1,0 +1,14 @@
+alerts:
+  stock:
+    price_change_percent: 5.0      # Alert if price changes > 5%
+    volume_spike_multiplier: 3.0    # Alert if volume > 3x average
+  weather:
+    temperature_high: 40.0          # Celsius
+    temperature_low: -10.0
+    wind_speed_high: 80.0           # km/h
+  iot:
+    temperature_high: 50.0
+    temperature_low: -20.0
+    humidity_high: 95.0
+    pressure_anomaly_std: 3.0       # Alert if > 3 std deviations
+    battery_low: 15.0               # Percent

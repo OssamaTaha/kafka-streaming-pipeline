@@ -1,0 +1,57 @@
+bootstrap_servers: "localhost:9092"
+consumer_group_prefix: "kafka-pipeline"
+
+topics:
+  stock_prices:
+    name: "stock-prices"
+    partitions: 3
+    replication_factor: 1
+    config:
+      retention.ms: 86400000  # 24 hours
+
+  weather_data:
+    name: "weather-data"
+    partitions: 2
+    replication_factor: 1
+    config:
+      retention.ms: 86400000  # 24 hours
+
+  iot_telemetry:
+    name: "iot-telemetry"
+    partitions: 4
+    replication_factor: 1
+    config:
+      retention.ms: 604800000  # 7 days
+
+  alerts:
+    name: "alerts"
+    partitions: 1
+    replication_factor: 1
+    config:
+      retention.ms: 2592000000  # 30 days
+
+  stock_prices_agg:
+    name: "stock-prices-agg"
+    partitions: 2
+    replication_factor: 1
+    config:
+      retention.ms: 604800000  # 7 days
+
+  dlq:
+    name: "dlq"
+    partitions: 1
+    replication_factor: 1
+    config:
+      retention.ms: 2592000000  # 30 days
+
+producer:
+  acks: "all"
+  retries: 3
+  max_in_flight_requests_per_connection: 5
+  compression_type: "snappy"
+
+consumer:
+  enable_auto_commit: false
+  auto_offset_reset: "earliest"
+  max_poll_records: 500
+  session_timeout_ms: 30000

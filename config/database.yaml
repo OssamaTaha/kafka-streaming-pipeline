@@ -1,0 +1,2 @@
+url: "postgresql://kafka_user:kafka_pass@localhost:5433/kafka_streaming"
+pool_size: 5
